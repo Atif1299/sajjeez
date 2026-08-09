@@ -301,19 +301,22 @@ export function GallerySection() {
 export function AppSection() {
   return (
     <section id="app" className="mx-auto max-w-7xl px-4 py-14 sm:py-16 md:px-6">
-      <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#ED1B1F] to-[#7A2314] p-8 text-white lg:grid-cols-2 lg:p-12">
+      <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#ED1B1F] via-[#c41216] to-[#7A2314] p-8 text-white shadow-xl lg:grid-cols-2 lg:p-12">
         <div>
           <h2 className="font-display text-3xl font-black sm:text-4xl">
             Get the App
           </h2>
-          <p className="mt-3 text-white/85">
+          <p className="mt-3 text-white/90">
             Faster ordering. Exclusive deals. Right at your fingertips.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#app"
-              className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-semibold"
+              className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-semibold shadow-lg"
             >
+              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+              </svg>
               <span className="text-xs leading-tight">
                 Download on the
                 <br />
@@ -322,7 +325,7 @@ export function AppSection() {
             </a>
             <a
               href="#app"
-              className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-semibold"
+              className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-semibold shadow-lg"
             >
               <span className="text-xs leading-tight">
                 GET IT ON
@@ -332,14 +335,25 @@ export function AppSection() {
             </a>
           </div>
         </div>
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl shadow-2xl">
-          <Image
-            src="/assets/app_mockup.jpg"
-            alt="Sajjeez Mobile App UI"
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 40vw"
-          />
+        <div className="relative mx-auto flex w-full max-w-md justify-center">
+          {/* Phone frame mockup using real menu photography */}
+          <div className="relative aspect-[9/16] w-[min(100%,220px)] overflow-hidden rounded-[2rem] border-4 border-[#120E0A] bg-[#120E0A] shadow-2xl sm:w-[260px]">
+            <div className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-black/80" />
+            <Image
+              src="/assets/app_mockup.png"
+              alt="Sajjeez Mobile App UI"
+              fill
+              className="object-cover"
+              sizes="260px"
+              priority={false}
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-12">
+              <p className="font-display text-sm font-black text-[#FFDD00]">
+                Sajjeez
+              </p>
+              <p className="text-xs text-white/90">Order sajji in seconds</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -462,8 +476,9 @@ export function LocationSection() {
             src="/assets/footer_mosque.jpg"
             alt="Lahore Heritage Minarets"
             fill
-            className="object-cover opacity-90"
+            className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
+            unoptimized
           />
         </div>
       </div>
@@ -564,6 +579,7 @@ export function Footer() {
             alt="Lahore Heritage Minarets"
             fill
             className="object-cover"
+            unoptimized
           />
         </div>
       </div>

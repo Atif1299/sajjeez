@@ -6,7 +6,8 @@ export const WHATSAPP_ORDER =
   "https://wa.me/923153846388?text=Hi%20Sajjeez%2C%20I%27d%20like%20to%20order%20sajji%21";
 export const WHATSAPP_PLACE =
   "https://wa.me/923153846388?text=Hi%20Sajjeez%2C%20I%27d%20like%20to%20place%20an%20order";
-export const MAPS_URL = "https://maps.google.com/?q=Sajjeez+Garhi+Shahu+Lahore";
+export const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Allama+Iqbal+Road+near+Garhi+Shahu+Police+Station+Lahore";
 export const HOURS = "Daily 1:00 PM – 2:00 AM";
 export const HOURS_SHORT = "1PM–2AM";
 export const ADDRESS_LINES = [
