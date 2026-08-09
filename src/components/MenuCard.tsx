@@ -9,14 +9,107 @@ import {
 } from "@/lib/menu";
 import { useCart } from "@/context/CartContext";
 
-function Badge({ children }: { children: React.ReactNode }) {
+export function FamilyFeastCard({ item }: { item: MenuItem }) {
+  const { openCustomize } = useCart();
+
   return (
-    <span className="rounded bg-[var(--brand-red)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-      {children}
-    </span>
+    <article className="overflow-hidden rounded-3xl border border-[#ED1B1F]/20 bg-white shadow-sm">
+      <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+        <div className="group relative min-h-[260px] cursor-pointer overflow-hidden bg-gradient-to-br from-[#7A2314] to-[#120E0A] sm:min-h-[340px] lg:col-span-6 lg:min-h-[420px]">
+          <Image
+            src={item.image}
+            alt={item.name}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
+            <span className="rounded-full bg-[#FFDD00] px-3.5 py-1 font-display text-xs font-black uppercase tracking-wider text-[#120E0A] shadow-lg">
+              FAMILY FEAST
+            </span>
+            {item.badge && (
+              <span className="flex items-center gap-1 rounded-full bg-[#ED1B1F] px-3.5 py-1 font-display text-xs font-bold text-white shadow-lg">
+                {item.badge}
+              </span>
+            )}
+          </div>
+          <div className="absolute bottom-4 left-4 right-4 z-10 block text-white lg:hidden">
+            {item.serves && (
+              <p className="font-display text-xs font-bold text-[#FFDD00]">
+                {item.serves}
+              </p>
+            )}
+            <h3 className="font-display text-2xl font-black">{item.name}</h3>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-6 lg:p-10">
+          <div>
+            <div className="mb-2 flex items-start justify-between gap-4">
+              <h3 className="hidden cursor-pointer font-display text-3xl font-black leading-tight text-[#120E0A] transition-colors hover:text-[#ED1B1F] lg:block">
+                {item.name}
+              </h3>
+            </div>
+            {item.serves && (
+              <p className="mb-6 flex w-fit items-center gap-2 rounded-xl border border-amber-100/70 bg-amber-50/80 px-3.5 py-2 font-display text-xs font-extrabold text-[#C79A5D] sm:text-sm">
+                {item.serves} • Perfect for 8 – 10 Family & Friends
+              </p>
+            )}
+            <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {FAMILY_FEAST_FEATURES.map((f) => (
+                <div
+                  key={f}
+                  className="flex items-center gap-2.5 rounded-xl border border-amber-100/80 bg-[#FFFBF5] p-3 text-xs font-bold text-[#2A1D0D] shadow-sm sm:text-sm"
+                >
+                  <span className="text-[#ED1B1F]">✓</span>
+                  {f}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-4 border-t border-gray-100 pt-5 sm:flex-row sm:items-center">
+            <div>
+              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-gray-400">
+                Special Combo Price
+              </span>
+              <div className="font-display text-3xl font-black text-[#ED1B1F] sm:text-4xl">
+                {formatPrice(item.price)}
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+              <button
+                type="button"
+                onClick={() =>
+                  openCustomize({
+                    itemId: item.id,
+                    name: item.name,
+                    price: item.price,
+                    image: item.image,
+                  })
+                }
+                className="flex-1 cursor-pointer whitespace-nowrap rounded-full bg-[#FFDD00] px-5 py-3 font-display text-xs font-black text-[#120E0A] shadow-md transition-all hover:bg-[#ffe455] active:scale-95 sm:flex-initial"
+              >
+                + Add to Cart
+              </button>
+              <a
+                href={whatsappItemLink(item.name, item.price)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#ED1B1F] px-5 py-3 font-display text-xs font-extrabold text-white shadow-md transition-all hover:bg-[#BA0004] active:scale-95 sm:flex-initial"
+              >
+                WhatsApp Order
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
 
+/** Grid card for deals / sajji */
 export function MenuCard({
   item,
   compact = false,
@@ -45,159 +138,107 @@ export function MenuCard({
     });
   };
 
-  return (
-    <article
-      className={`group flex overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:shadow-md ${
-        compact ? "flex-col" : "flex-col sm:flex-row"
-      }`}
-    >
-      <div
-        className={`relative overflow-hidden bg-[#fff5e8] ${
-          compact ? "aspect-[4/3] w-full" : "aspect-[4/3] w-full sm:w-2/5 sm:aspect-auto sm:min-h-[180px]"
-        }`}
-      >
-        <Image
-          src={item.image}
-          alt={item.name}
-          fill
-          className="object-cover transition duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 33vw"
-        />
-        {item.badge && (
-          <div className="absolute left-3 top-3">
-            <Badge>{item.badge}</Badge>
-          </div>
-        )}
-      </div>
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="mb-1 flex flex-wrap items-center gap-2">
-          {item.serves && (
-            <span className="text-xs font-semibold text-[var(--accent-gold)]">
-              {item.serves}
-            </span>
-          )}
+  if (compact && (item.category === "fries" || item.category === "sides" || item.category === "drinks")) {
+    return (
+      <article className="group flex flex-col justify-between rounded-2xl border border-amber-100/70 bg-[#FFFBF5] p-4 transition-all duration-300 hover:border-amber-300/80 hover:shadow-md">
+        <div className="relative mb-3.5 h-32 w-full overflow-hidden rounded-xl border border-amber-100/50 bg-gradient-to-br from-amber-50 to-orange-50">
+          <Image
+            src={item.image}
+            alt={item.name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="200px"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
         </div>
-        <h4 className="font-display text-lg font-bold text-[var(--charcoal)]">
+        <h5 className="mb-1 line-clamp-2 font-display text-sm font-extrabold leading-snug text-[#120E0A]">
           {item.name}
-        </h4>
-        <p className="mt-1 flex-1 text-sm leading-relaxed text-[var(--charcoal)]/70">
+        </h5>
+        {item.badge && (
+          <span className="mb-1 w-fit rounded-full bg-[#ED1B1F] px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+            {item.badge}
+          </span>
+        )}
+        <p className="mb-3 text-[11px] leading-tight text-[#2A1D0D]/60 line-clamp-2">
           {item.description}
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="text-xs font-medium uppercase tracking-wide text-[var(--charcoal)]/50">
-              {item.category === "deals" ? "Deal Price" : "Price"}
-            </span>
-            <div className="font-display text-xl font-bold text-[var(--brand-red)]">
-              {formatPrice(item.price)}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {item.customizable && (
-              <button
-                type="button"
-                onClick={() =>
-                  openCustomize({
-                    itemId: item.id,
-                    name: item.name,
-                    price: item.price,
-                    image: item.image,
-                  })
-                }
-                className="rounded-full border border-[var(--charcoal)]/15 px-3 py-2 text-xs font-semibold transition hover:border-[var(--brand-red)] hover:text-[var(--brand-red)]"
-              >
-                Customize Spiciness & Add-ons
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="rounded-full bg-[var(--brand-red)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--deep-red-hover)]"
-            >
-              {item.id === "family-feast" ? "+ Add to Cart" : "Add"}
-            </button>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-display text-lg font-black text-[#ED1B1F]">
+            {formatPrice(item.price)}
+          </span>
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="cursor-pointer rounded-full bg-[#FFDD00] px-3.5 py-2 font-display text-xs font-bold text-[#120E0A] shadow-sm transition-all hover:bg-[#ffe455] active:scale-95"
+          >
+            Add
+          </button>
         </div>
-      </div>
-    </article>
-  );
-}
-
-export function FamilyFeastCard({ item }: { item: MenuItem }) {
-  const { openCustomize } = useCart();
+      </article>
+    );
+  }
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-[var(--brand-red)]/20 bg-gradient-to-br from-white to-[#fff8f0] shadow-lg lg:grid lg:grid-cols-2">
-      <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[360px]">
+    <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="relative aspect-[16/10] cursor-pointer overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50">
         <Image
           src={item.image}
           alt={item.name}
           fill
-          className="object-cover"
-          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-          <span className="rounded bg-[var(--near-black)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[var(--brand-yellow)]">
-            FAMILY FEAST
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
+        {item.badge && (
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-[#ED1B1F] px-3 py-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md">
+            {item.badge}
           </span>
-          {item.badge && (
-            <span className="rounded bg-[var(--brand-red)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-              {item.badge}
-            </span>
-          )}
-        </div>
-      </div>
-      <div className="flex flex-col justify-center p-6 sm:p-8">
+        )}
         {item.serves && (
-          <span className="mb-2 text-sm font-bold text-[var(--accent-gold)]">
+          <span className="absolute bottom-3 right-3 z-10 rounded-full border border-[#FFDD00]/30 bg-[#120E0A]/90 px-3 py-1 font-display text-[11px] font-black text-[#FFDD00] shadow-md backdrop-blur-md">
             {item.serves}
           </span>
         )}
-        <h3 className="font-display text-3xl font-extrabold text-[var(--charcoal)]">
+      </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h4 className="mb-2 cursor-pointer font-display text-xl font-black leading-tight text-[#120E0A] transition-colors group-hover:text-[#ED1B1F]">
           {item.name}
-        </h3>
-        <p className="mt-2 text-[var(--charcoal)]/70">{item.description}</p>
-        <ul className="mt-5 space-y-2">
-          {FAMILY_FEAST_FEATURES.map((f) => (
-            <li key={f} className="flex items-start gap-2 text-sm font-medium">
-              <span className="mt-0.5 text-[var(--brand-red)]">✓</span>
-              {f}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+        </h4>
+        <p className="mb-4 flex-1 text-xs font-medium leading-relaxed text-[#2A1D0D]/75">
+          {item.description}
+        </p>
+        {item.customizable && (
+          <button
+            type="button"
+            onClick={() =>
+              openCustomize({
+                itemId: item.id,
+                name: item.name,
+                price: item.price,
+                image: item.image,
+              })
+            }
+            className="mb-3 self-start text-left text-[11px] font-bold text-[#7A2314] underline-offset-2 hover:underline"
+          >
+            Customize Spiciness & Add-ons
+          </button>
+        )}
+        <div className="mt-auto flex items-center justify-between border-t border-gray-100/70 pt-4">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-[var(--charcoal)]/50">
-              Special Combo Price
-            </div>
-            <div className="font-display text-3xl font-extrabold text-[var(--brand-red)]">
+            <span className="text-[10px] font-extrabold uppercase text-gray-400">
+              {item.category === "deals" ? "Deal Price" : "Price"}
+            </span>
+            <div className="font-display text-2xl font-black text-[#120E0A]">
               {formatPrice(item.price)}
             </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                openCustomize({
-                  itemId: item.id,
-                  name: item.name,
-                  price: item.price,
-                  image: item.image,
-                })
-              }
-              className="rounded-full bg-[var(--brand-red)] px-5 py-3 text-sm font-bold text-white hover:bg-[var(--deep-red-hover)]"
-            >
-              + Add to Cart
-            </button>
-            <a
-              href={whatsappItemLink(item.name, item.price)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border-2 border-green-600 px-5 py-3 text-sm font-bold text-green-700 hover:bg-green-50"
-            >
-              WhatsApp Order
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="cursor-pointer whitespace-nowrap rounded-full bg-[#FFDD00] px-4 py-2.5 font-display text-xs font-black text-[#120E0A] shadow-sm transition-all hover:bg-[#ffe455] active:scale-95"
+          >
+            {item.id === "family-feast" ? "+ Add to Cart" : "Add"}
+          </button>
         </div>
       </div>
     </article>

@@ -20,6 +20,7 @@ const outfit = Outfit({
 const baloo = Baloo_2({
   subsets: ["latin"],
   variable: "--font-baloo",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -42,7 +43,7 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${outfit.variable} ${baloo.variable} scroll-smooth`}
     >
-      <body className="font-sans antialiased">
+      <body className="bg-[#FFFBF5] font-sans text-[#2A1D0D] antialiased">
         <CartProvider>
           {children}
           <CartDrawer />

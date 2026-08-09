@@ -16,10 +16,10 @@ import {
 
 export default function HomePage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#FFFBF5] pb-24 font-sans text-[#2A1D0D] antialiased selection:bg-[#FFDD00] selection:text-[#120E0A] md:pb-12">
       <TopBar />
       <Header />
-      <main className="pb-16 sm:pb-0">
+      <main>
         <Hero />
         <DealsSection />
         <SajjiSection />
@@ -33,6 +33,6 @@ export default function HomePage() {
       </main>
       <Footer />
       <MobileStickyBar />
-    </>
+    </div>
   );
 }
