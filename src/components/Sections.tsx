@@ -13,6 +13,7 @@ import {
   PHONE_SECONDARY,
   WHATSAPP_PLACE,
   MAPS_URL,
+  MAPS_EMBED_URL,
   ADDRESS_LINES,
   ADDRESS_ONE_LINE,
   HOURS_SHORT,
@@ -471,14 +472,14 @@ export function LocationSection() {
             </a>
           </div>
         </div>
-        <div className="relative min-h-[280px] bg-[#7A2314]">
-          <Image
-            src="/assets/footer_mosque.jpg"
-            alt="Lahore Heritage Minarets"
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            unoptimized
+        <div className="relative min-h-[280px] bg-[#f0ebe3] lg:min-h-full">
+          <iframe
+            title="Sajjeez location map — Garhi Shahu, Lahore"
+            src={MAPS_EMBED_URL}
+            className="absolute inset-0 h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
         </div>
       </div>
