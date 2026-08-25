@@ -34,12 +34,16 @@ interface CartContextValue {
     itemId: string;
     name: string;
     price: number;
+    classicPrice?: number;
+    flavoredPrice?: number;
     image: string;
   } | null;
   openCustomize: (item: {
     itemId: string;
     name: string;
     price: number;
+    classicPrice?: number;
+    flavoredPrice?: number;
     image: string;
   }) => void;
   closeCustomize: () => void;
@@ -87,7 +91,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existing = prev.find(
         (p) =>
           p.itemId === item.itemId &&
-          p.spice === item.spice &&
+          p.flavor === item.flavor &&
           JSON.stringify(p.addons || []) === JSON.stringify(item.addons || [])
       );
       if (existing) {

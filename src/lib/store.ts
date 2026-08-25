@@ -14,7 +14,7 @@ export interface CartItem {
   name: string;
   price: number;
   qty: number;
-  spice?: string;
+  flavor?: string;
   addons?: string[];
   image: string;
 }
@@ -58,7 +58,7 @@ export const SEED_ORDERS: Order[] = [
         name: "Full Fries Chicken Sajji",
         price: 2750,
         qty: 1,
-        spice: "Medium",
+        flavor: "Medium",
         image: "",
       },
     ],
@@ -82,7 +82,7 @@ export const SEED_ORDERS: Order[] = [
         name: "Solo Sajji Deal (Deal 01)",
         price: 2250,
         qty: 1,
-        spice: "Mild",
+        flavor: "Mild",
         image: "",
       },
     ],
@@ -106,7 +106,7 @@ export const SEED_ORDERS: Order[] = [
         name: "Half Rice Chicken Sajji",
         price: 1250,
         qty: 2,
-        spice: "Spicy",
+        flavor: "Spicy",
         image: "",
       },
     ],
@@ -206,7 +206,7 @@ export function whatsappOrderMessage(order: Order) {
     "Items:",
     ...order.items.map(
       (i) =>
-        `- ${i.qty}x ${i.name}${i.spice ? ` (${i.spice})` : ""} — Rs. ${
+        `- ${i.qty}x ${i.name}${i.flavor && i.flavor !== "Classic" ? ` (${i.flavor})` : ""} — Rs. ${
           i.price * i.qty
         }`
     ),
