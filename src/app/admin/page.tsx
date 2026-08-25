@@ -133,11 +133,10 @@ export default function AdminPage() {
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              className={`rounded-full px-4 py-2 text-sm font-bold ${
-                filter === f
+              className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f
                   ? "bg-[var(--brand-red)] text-white"
                   : "border border-black/10 bg-white"
-              }`}
+                }`}
             >
               {f} {counts[f] ?? 0}
             </button>
@@ -261,7 +260,7 @@ export default function AdminPage() {
                 <li key={i.cartId} className="flex justify-between text-sm">
                   <span>
                     {i.qty}× {i.name}
-                    {i.spice ? ` (${i.spice})` : ""}
+                    {i.flavor && i.flavor !== "Classic" ? ` (${i.flavor})` : ""}
                   </span>
                   <span className="font-semibold">
                     {formatPrice(i.price * i.qty)}

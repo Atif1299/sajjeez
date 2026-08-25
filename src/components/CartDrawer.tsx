@@ -105,9 +105,9 @@ export function CartDrawer() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-semibold leading-tight">{item.name}</div>
-                    {item.spice && (
+                    {item.flavor && item.flavor !== "Classic" && (
                       <div className="text-xs text-[var(--brand-red)]">
-                        Spice: {item.spice}
+                        Flavor: {item.flavor}
                       </div>
                     )}
                     {item.addons && item.addons.length > 0 && (
@@ -160,11 +160,10 @@ export function CartDrawer() {
                     key={t}
                     type="button"
                     onClick={() => setOrderType(t)}
-                    className={`flex-1 rounded-full py-2 text-sm font-bold capitalize ${
-                      orderType === t
+                    className={`flex-1 rounded-full py-2 text-sm font-bold capitalize ${orderType === t
                         ? "bg-[var(--brand-red)] text-white"
                         : "border border-black/10 bg-white"
-                    }`}
+                      }`}
                   >
                     {t}
                   </button>
