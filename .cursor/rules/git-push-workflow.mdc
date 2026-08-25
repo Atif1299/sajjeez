@@ -1,0 +1,16 @@
+---
+description: Before pushing to GitHub, split work into 7 logical commits for contribution graph
+alwaysApply: true
+---
+
+# Git Push Workflow (Sajjeez)
+
+Before pushing to GitHub (especially for Vercel auto-deploy):
+
+1. Split changes into **7 separate commits**, each covering a distinct part of the work (data, cart/store, one component area, UI sections, etc.).
+2. Write clear commit messages focused on **why**, one concern per commit.
+3. Run `npm run build` (or project verify step) before the final push when changes are substantial.
+4. Push to `origin` only after all 7 commits are done: `git push -u origin HEAD`
+5. Do **not** squash these into one commit unless the user explicitly asks.
+
+Never push without the user's explicit request. Never force-push to main/master.

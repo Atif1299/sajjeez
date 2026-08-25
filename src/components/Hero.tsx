@@ -23,7 +23,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-24">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#FFDD00]/40 bg-[#FFDD00]/20 px-4 py-1.5 font-display text-xs font-bold uppercase tracking-widest text-[#FFDD00] backdrop-blur-md md:text-sm">
           <span aria-hidden>🔥</span>
-          Authentic, Arabic Rotisserie Sajji
+          Choose Your Flavor — Classic or Peri-Peri, Chipotle & More
         </div>
 
         <h1 className="mb-4 font-display text-4xl font-black leading-[1.05] tracking-tight text-white drop-shadow-md sm:text-5xl md:text-6xl lg:text-7xl">
@@ -45,9 +45,8 @@ export function Hero() {
           ].map((item, i) => (
             <div
               key={item.label}
-              className={`flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 p-2.5 text-white backdrop-blur-md ${
-                i === 2 ? "col-span-2 sm:col-span-1" : ""
-              }`}
+              className={`flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 p-2.5 text-white backdrop-blur-md ${i === 2 ? "col-span-2 sm:col-span-1" : ""
+                }`}
             >
               <span className="shrink-0 text-[#FFDD00]">{item.icon}</span>
               <span className="text-xs font-semibold leading-tight">{item.label}</span>
