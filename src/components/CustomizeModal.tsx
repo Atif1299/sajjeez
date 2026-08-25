@@ -1,31 +1,37 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { formatPrice, type SpiceLevel } from "@/lib/menu";
+import { useEffect, useState } from "react";
+import {
+  formatPrice,
+  getSajjiPrice,
+  SAJJI_ADDONS,
+  type SajjiFlavor,
+  FLAVORS,
+} from "@/lib/menu";
 import { useCart } from "@/context/CartContext";
-
-const SPICES: SpiceLevel[] = ["Mild", "Medium", "Spicy", "Extra Spicy"];
-const ADDONS = [
-  { id: "extra-raita", label: "Extra Raita", price: 50 },
-  { id: "extra-naan", label: "Extra Naan", price: 60 },
-  { id: "extra-fries", label: "Extra Fries", price: 150 },
-  { id: "salad", label: "Extra Salad", price: 120 },
-];
 
 export function CustomizeModal() {
   const { customizeItem, closeCustomize, addItem } = useCart();
-  const [spice, setSpice] = useState<SpiceLevel>("Medium");
+  const [flavor, setFlavor] = useState<SajjiFlavor>("Classic");
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const [qty, setQty] = useState(1);
 
+  useEffect(() => {
+    if (customizeItem) {
+      setFlavor("Classic");
+      setSelectedAddons([]);
+      setQty(1);
+    }
+  }, [customizeItem]);
+
   if (!customizeItem) return null;
 
-  const addonTotal = ADDONS.filter((a) => selectedAddons.includes(a.id)).reduce(
-    (s, a) => s + a.price,
-    0
-  );
-  const unit = customizeItem.price + addonTotal;
+  const basePrice = getSajjiPrice(customizeItem, flavor);
+  const addonTotal = SAJJI_ADDONS.filter((a) =>
+    selectedAddons.includes(a.id)
+  ).reduce((s, a) => s + a.price, 0);
+  const unit = basePrice + addonTotal;
 
   const toggleAddon = (id: string) => {
     setSelectedAddons((prev) =>
@@ -34,22 +40,23 @@ export function CustomizeModal() {
   };
 
   const handleAdd = () => {
-    const labels = ADDONS.filter((a) => selectedAddons.includes(a.id)).map(
-      (a) => a.label
-    );
+    const labels = SAJJI_ADDONS.filter((a) =>
+      selectedAddons.includes(a.id)
+    ).map((a) => a.label);
+    const displayName =
+      flavor === "Classic"
+        ? customizeItem.name
+        : `${customizeItem.name} (${flavor})`;
     addItem({
       itemId: customizeItem.itemId,
-      name: customizeItem.name,
+      name: displayName,
       price: unit,
       qty,
-      spice,
+      flavor,
       addons: labels,
       image: customizeItem.image,
     });
     closeCustomize();
-    setSpice("Medium");
-    setSelectedAddons([]);
-    setQty(1);
   };
 
   return (
@@ -75,34 +82,39 @@ export function CustomizeModal() {
               {customizeItem.name}
             </h3>
             <p className="text-sm text-[var(--charcoal)]/60">
-              Customize spiciness & add-ons
+              Choose Your Flavor & add-ons
             </p>
             <p className="mt-1 font-bold text-[var(--brand-red)]">
-              {formatPrice(customizeItem.price)} base
+              {formatPrice(basePrice)} base
             </p>
           </div>
         </div>
 
         <div className="mb-5">
           <h4 className="mb-2 text-sm font-bold uppercase tracking-wide">
-            Spiciness
+            Choose Your Flavor
           </h4>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {SPICES.map((s) => (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {FLAVORS.map((f) => (
               <button
-                key={s}
+                key={f}
                 type="button"
-                onClick={() => setSpice(s)}
-                className={`rounded-xl py-2.5 text-sm font-semibold ${
-                  spice === s
+                onClick={() => setFlavor(f)}
+                className={`rounded-xl px-2 py-2.5 text-xs font-semibold sm:text-sm ${
+                  flavor === f
                     ? "bg-[var(--brand-red)] text-white"
                     : "border border-black/10 bg-white"
                 }`}
               >
-                {s}
+                {f}
               </button>
             ))}
           </div>
+          {flavor !== "Classic" && (
+            <p className="mt-2 text-xs text-[var(--charcoal)]/60">
+              Flavored price applied ({formatPrice(basePrice)})
+            </p>
+          )}
         </div>
 
         <div className="mb-5">
@@ -110,7 +122,7 @@ export function CustomizeModal() {
             Add-ons
           </h4>
           <div className="space-y-2">
-            {ADDONS.map((a) => (
+            {SAJJI_ADDONS.map((a) => (
               <label
                 key={a.id}
                 className="flex cursor-pointer items-center justify-between rounded-xl border border-black/5 bg-white px-4 py-3"
