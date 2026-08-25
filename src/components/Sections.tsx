@@ -4,10 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   DEALS,
-  SAJJI,
+  RICE_SAJJI,
+  CHICK_FRIES_SAJJI,
+  FLAVOR_PRICE_TABLE,
+  DEALS_CLASSIC_NOTE,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
   FRIES,
   SIDES,
   DRINKS,
+  SPARKLING_DRINKS,
   GALLERY,
   PHONE_TEL,
   PHONE_SECONDARY,
@@ -72,14 +78,17 @@ export function DealsSection() {
     <section className="mx-auto max-w-7xl px-4 py-14 sm:py-16 md:px-6">
       <div className="mb-2">
         <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#ED1B1F]/10 px-3.5 py-1 font-display text-xs font-extrabold uppercase tracking-wider text-[#ED1B1F]">
-          Limited Time Savers
+          Sides & Deals
         </span>
       </div>
       <SectionHeader
         id="deals"
-        title="Value Deals Spotlight"
-        subtitle="Save big with our discounted rotisserie chicken sajji deal combos—loaded with crispy fries, 1.5L soft drinks & dips."
+        title="Value Deals"
+        subtitle="Classic chicken sajji combos — great for sharing."
       />
+      <div className="mb-6 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-xs font-medium text-[#2A1D0D]/80 sm:text-sm">
+        {DEALS_CLASSIC_NOTE}
+      </div>
       <div className="mb-8">
         <FamilyFeastCard item={featured} />
       </div>
@@ -89,6 +98,47 @@ export function DealsSection() {
         ))}
       </div>
     </section>
+  );
+}
+
+function FlavorPriceStrip() {
+  return (
+    <div className="mb-10 rounded-3xl border border-[#ED1B1F]/20 bg-white p-5 shadow-sm sm:p-6">
+      <p className="mb-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
+        Choose Your Flavor
+      </p>
+      <h3 className="mb-3 font-display text-xl font-black text-[#120E0A] sm:text-2xl">
+        Peri-Peri · Chipotle · Smokey BBQ · Lemon & Herb · Honey Mustard
+      </h3>
+      <p className="mb-4 text-xs text-[#2A1D0D]/70">
+        Flavored sajji uses the prices below. Classic packages use the lower
+        prices on each card.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[320px] text-left text-xs sm:text-sm">
+          <thead>
+            <tr className="border-b border-gray-100 text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
+              <th className="py-2 pr-4">Portion</th>
+              <th className="py-2 pr-4">Rice Sajji</th>
+              <th className="py-2">Chick & Fries</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FLAVOR_PRICE_TABLE.map((row) => (
+              <tr key={row.label} className="border-b border-gray-50">
+                <td className="py-2.5 pr-4 font-semibold">{row.label}</td>
+                <td className="py-2.5 pr-4 font-bold text-[#120E0A]">
+                  {formatPrice(row.rice)}
+                </td>
+                <td className="py-2.5 font-bold text-[#120E0A]">
+                  {formatPrice(row.chickFries)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
@@ -103,12 +153,28 @@ export function SajjiSection() {
           icon="🍗"
           eyebrow="Slow-Roasted Rotisserie"
           title="Chicken Sajji"
-          subtitle="Authentic Arabic rotisserie whole & quarter chicken served over spiced basmati rice or crispy fries."
+          subtitle="Classic rice sajji or chick & fries — choose your flavor when ordering."
         />
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-3">
-          {SAJJI.map((item) => (
-            <MenuCard key={item.id} item={item} />
-          ))}
+        <FlavorPriceStrip />
+        <div className="mb-10">
+          <h3 className="mb-4 font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
+            Classic — Rice Sajji
+          </h3>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-2">
+            {RICE_SAJJI.map((item) => (
+              <MenuCard key={item.id} item={item} />
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3 className="mb-4 font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
+            Classic — Chick & Fries
+          </h3>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-2">
+            {CHICK_FRIES_SAJJI.map((item) => (
+              <MenuCard key={item.id} item={item} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -243,19 +309,35 @@ export function DrinksSection() {
                 Ice Cold Beverages
               </span>
               <h3 className="font-display text-2xl font-black text-[#120E0A] md:text-3xl">
-                Chilled Beverages
+                Drinks
               </h3>
             </div>
           </div>
           <p className="max-w-xs text-xs font-medium text-[#2A1D0D]/70">
-            Pair your Sajji with ice-cold Pepsi, 7Up, Mirinda, or pure mineral
-            water.
+            Sparkling drinks, cold drinks, mineral water & disposable glasses.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-5 lg:grid-cols-5">
-          {DRINKS.map((item) => (
-            <MenuCard key={item.id} item={item} compact />
-          ))}
+
+        <div className="mb-8">
+          <h4 className="mb-4 font-display text-lg font-black text-[#120E0A]">
+            Sparkling Drinks — Rs. 250
+          </h4>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-5">
+            {SPARKLING_DRINKS.map((item) => (
+              <MenuCard key={item.id} item={item} compact />
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h4 className="mb-4 font-display text-lg font-black text-[#120E0A]">
+            Cold Drinks & Water
+          </h4>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-5 lg:grid-cols-6">
+            {DRINKS.map((item) => (
+              <MenuCard key={item.id} item={item} compact />
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -510,10 +592,20 @@ export function Footer() {
             fresh in Lahore.
           </p>
           <div className="mt-4 flex gap-3 text-sm">
-            <a href="#facebook" className="hover:text-[#FFDD00]">
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#FFDD00]"
+            >
               Facebook
             </a>
-            <a href="#instagram" className="hover:text-[#FFDD00]">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#FFDD00]"
+            >
               Instagram
             </a>
             <a
@@ -521,9 +613,6 @@ export function Footer() {
               className="hover:text-[#FFDD00]"
             >
               WhatsApp
-            </a>
-            <a href="#tiktok" className="hover:text-[#FFDD00]">
-              TikTok
             </a>
           </div>
         </div>
