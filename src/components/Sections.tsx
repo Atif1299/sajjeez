@@ -6,7 +6,7 @@ import {
   DEALS,
   RICE_SAJJI,
   CHICK_FRIES_SAJJI,
-  FLAVOR_PRICE_TABLE,
+  SAJJI_PRICE_ROWS,
   DEALS_CLASSIC_NOTE,
   FACEBOOK_URL,
   INSTAGRAM_URL,
@@ -103,40 +103,74 @@ export function DealsSection() {
 
 function FlavorPriceStrip() {
   return (
-    <div className="mb-10 rounded-3xl border border-[#ED1B1F]/20 bg-white p-5 shadow-sm sm:p-6">
-      <p className="mb-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
-        Choose Your Flavor
-      </p>
-      <h3 className="mb-3 font-display text-xl font-black text-[#120E0A] sm:text-2xl">
-        Peri-Peri · Chipotle · Smokey BBQ · Lemon & Herb · Honey Mustard
-      </h3>
-      <p className="mb-4 text-xs text-[#2A1D0D]/70">
-        Flavored sajji uses the prices below. Classic packages use the lower
-        prices on each card.
-      </p>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[320px] text-left text-xs sm:text-sm">
-          <thead>
-            <tr className="border-b border-gray-100 text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
-              <th className="py-2 pr-4">Portion</th>
-              <th className="py-2 pr-4">Rice Sajji</th>
-              <th className="py-2">Chick & Fries</th>
-            </tr>
-          </thead>
-          <tbody>
-            {FLAVOR_PRICE_TABLE.map((row) => (
-              <tr key={row.label} className="border-b border-gray-50">
-                <td className="py-2.5 pr-4 font-semibold">{row.label}</td>
-                <td className="py-2.5 pr-4 font-bold text-[#120E0A]">
-                  {formatPrice(row.rice)}
-                </td>
-                <td className="py-2.5 font-bold text-[#120E0A]">
-                  {formatPrice(row.chickFries)}
-                </td>
+    <div className="mb-10 space-y-6">
+      <div className="rounded-3xl border border-[#ED1B1F]/20 bg-white p-5 shadow-sm sm:p-6">
+        <p className="mb-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
+          Choose Your Flavor
+        </p>
+        <h3 className="mb-3 font-display text-xl font-black text-[#120E0A] sm:text-2xl">
+          Peri-Peri · Chipotle · Smokey BBQ · Lemon & Herb · Honey Mustard
+        </h3>
+        <p className="mb-4 text-xs text-[#2A1D0D]/70">
+          Flavored sajji prices (when you pick a flavor in the cart):
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[360px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-gray-100 text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
+                <th className="py-2 pr-4">Portion</th>
+                <th className="py-2 pr-4">Rice Sajji</th>
+                <th className="py-2">Chick & Fries</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {SAJJI_PRICE_ROWS.map((row) => (
+                <tr key={`flavored-${row.label}`} className="border-b border-gray-50">
+                  <td className="py-2.5 pr-4 font-semibold">{row.label}</td>
+                  <td className="py-2.5 pr-4 font-bold text-[#120E0A]">
+                    {formatPrice(row.riceFlavored)}
+                  </td>
+                  <td className="py-2.5 font-bold text-[#120E0A]">
+                    {formatPrice(row.chickFriesFlavored)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="rounded-3xl border border-amber-200/70 bg-amber-50/50 p-5 shadow-sm sm:p-6">
+        <p className="mb-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#C79A5D]">
+          Classic
+        </p>
+        <h3 className="mb-3 font-display text-xl font-black text-[#120E0A] sm:text-2xl">
+          No flavor — package prices on each card below
+        </h3>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[360px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-amber-200/50 text-[10px] font-extrabold uppercase tracking-wider text-[#C79A5D]">
+                <th className="py-2 pr-4">Portion</th>
+                <th className="py-2 pr-4">Rice Sajji</th>
+                <th className="py-2">Chick & Fries</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SAJJI_PRICE_ROWS.map((row) => (
+                <tr key={`classic-${row.label}`} className="border-b border-amber-100/50">
+                  <td className="py-2.5 pr-4 font-semibold">{row.label}</td>
+                  <td className="py-2.5 pr-4 font-bold text-[#120E0A]">
+                    {formatPrice(row.riceClassic)}
+                  </td>
+                  <td className="py-2.5 font-bold text-[#120E0A]">
+                    {formatPrice(row.chickFriesClassic)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
@@ -158,7 +192,7 @@ export function SajjiSection() {
         <FlavorPriceStrip />
         <div className="mb-10">
           <h3 className="mb-4 font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
-            Classic — Rice Sajji
+            Rice Sajji
           </h3>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-2">
             {RICE_SAJJI.map((item) => (
@@ -168,7 +202,7 @@ export function SajjiSection() {
         </div>
         <div>
           <h3 className="mb-4 font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
-            Classic — Chick & Fries
+            Chick & Fries
           </h3>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-2">
             {CHICK_FRIES_SAJJI.map((item) => (
@@ -220,10 +254,10 @@ export function SidesSection() {
           </div>
           <div>
             <span className="block font-display text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
-              Raitas & Naans
+              Sides & Dips
             </span>
             <h3 className="font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
-              Sides & Dips
+              Sides
             </h3>
           </div>
         </div>
