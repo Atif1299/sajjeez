@@ -201,13 +201,15 @@ export function whatsappOrderMessage(order: Order) {
     `New Sajjeez Order ${order.orderId}`,
     `Type: ${order.orderType}`,
     `Name: ${order.customer.name}`,
+    order.customer.phone ? `Phone: ${order.customer.phone}` : "",
     `Address: ${order.customer.address}`,
     order.customer.notes ? `Notes: ${order.customer.notes}` : "",
     "Items:",
     ...order.items.map(
       (i) =>
-        `- ${i.qty}x ${i.name}${i.flavor && i.flavor !== "Classic" ? ` (${i.flavor})` : ""} — Rs. ${i.price * i.qty
-        }`
+        `- ${i.qty}x ${i.name}${i.addons?.length ? ` [+ ${i.addons.join(", ")}]` : ""} — Rs. ${(
+          i.price * i.qty
+        ).toLocaleString("en-PK")}`
     ),
     `Total: Rs. ${order.total.toLocaleString("en-PK")}`,
   ].filter(Boolean);

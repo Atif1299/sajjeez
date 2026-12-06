@@ -1,8 +1,8 @@
 import { Header, TopBar } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { MenuCategoryNav, SajjiSection } from "@/components/SajjiMenu";
 import {
   DealsSection,
-  SajjiSection,
   FriesSection,
   SidesSection,
   DrinksSection,
@@ -21,13 +21,17 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <SajjiSection />
-        <DealsSection />
-        <FriesSection />
-        <SidesSection />
-        <DrinksSection />
-        <GallerySection />
+        {/* Wrapper keeps the category bar pinned across every menu section */}
+        <div>
+          <MenuCategoryNav />
+          <SajjiSection />
+          <DealsSection />
+          <FriesSection />
+          <SidesSection />
+          <DrinksSection />
+        </div>
         <AppSection />
+        <GallerySection />
         <WhySection />
         <LocationSection />
       </main>

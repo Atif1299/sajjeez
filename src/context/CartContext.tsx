@@ -36,6 +36,7 @@ interface CartContextValue {
     price: number;
     classicPrice?: number;
     flavoredPrice?: number;
+    flavor?: string;
     image: string;
   } | null;
   openCustomize: (item: {
@@ -44,6 +45,7 @@ interface CartContextValue {
     price: number;
     classicPrice?: number;
     flavoredPrice?: number;
+    flavor?: string;
     image: string;
   }) => void;
   closeCustomize: () => void;

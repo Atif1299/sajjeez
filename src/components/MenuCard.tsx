@@ -316,9 +316,23 @@ export function MenuCard({
         <h4 className="mb-2 cursor-pointer font-display text-xl font-black leading-tight text-[#120E0A] transition-colors group-hover:text-[#ED1B1F]">
           {item.name}
         </h4>
-        <p className="mb-4 flex-1 text-xs font-medium leading-relaxed text-[#2A1D0D]/75">
-          {item.description}
-        </p>
+        {item.includes ? (
+          <ul className="mb-4 flex-1 space-y-1.5">
+            {item.includes.map((line) => (
+              <li
+                key={line}
+                className="flex items-start gap-2 text-sm font-semibold text-[#2A1D0D]"
+              >
+                <span className="mt-0.5 text-[#ED1B1F]">✓</span>
+                {line}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mb-4 flex-1 text-xs font-medium leading-relaxed text-[#2A1D0D]/75">
+            {item.description}
+          </p>
+        )}
         {item.customizable && (
           <button
             type="button"

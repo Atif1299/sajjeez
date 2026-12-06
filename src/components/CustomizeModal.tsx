@@ -19,7 +19,8 @@ export function CustomizeModal() {
 
   useEffect(() => {
     if (customizeItem) {
-      setFlavor("Classic");
+      const start = customizeItem.flavor as SajjiFlavor | undefined;
+      setFlavor(start && FLAVORS.includes(start) ? start : "Classic");
       setSelectedAddons([]);
       setQty(1);
     }

@@ -10,12 +10,13 @@ import {
   HOURS,
 } from "@/lib/menu";
 import { useCart } from "@/context/CartContext";
+import { GooglePlayButton } from "@/components/Sections";
 
 const NAV = [
   { href: "#menu", label: "Menu" },
   { href: "#deals", label: "Deals" },
   { href: "#fries", label: "Fries & Sides" },
-  { href: "#why", label: "Why Sajjeez" },
+  { href: "#app", label: "Get the App" },
   { href: "#location", label: "Location" },
 ];
 
@@ -188,6 +189,7 @@ export function Header() {
                   WhatsApp
                 </a>
               </div>
+              <GooglePlayButton className="mt-3 justify-center" />
             </div>
           </div>
         </>

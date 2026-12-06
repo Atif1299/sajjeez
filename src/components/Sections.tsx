@@ -1,15 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   DEALS,
-  RICE_SAJJI,
-  CHICK_FRIES_SAJJI,
-  SAJJI_PRICE_ROWS,
   DEALS_CLASSIC_NOTE,
   FACEBOOK_URL,
   INSTAGRAM_URL,
+  PLAY_STORE_URL,
   FRIES,
   SIDES,
   DRINKS,
@@ -101,120 +98,6 @@ export function DealsSection() {
   );
 }
 
-function FlavorPriceStrip() {
-  return (
-    <div className="mb-10 space-y-6">
-      <div className="rounded-3xl border border-[#ED1B1F]/20 bg-white p-5 shadow-sm sm:p-6">
-        <p className="mb-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
-          Choose Your Flavor
-        </p>
-        <h3 className="mb-3 font-display text-xl font-black text-[#120E0A] sm:text-2xl">
-          Peri-Peri · Chipotle · Smokey BBQ · Lemon & Herb · Honey Mustard
-        </h3>
-        <p className="mb-4 text-xs text-[#2A1D0D]/70">
-          Flavored sajji prices (when you pick a flavor in the cart):
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[360px] text-left text-xs sm:text-sm">
-            <thead>
-              <tr className="border-b border-gray-100 text-[10px] font-extrabold uppercase tracking-wider text-[#ED1B1F]">
-                <th className="py-2 pr-4">Portion</th>
-                <th className="py-2 pr-4">Rice Sajji</th>
-                <th className="py-2">Chick & Fries</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SAJJI_PRICE_ROWS.map((row) => (
-                <tr key={`flavored-${row.label}`} className="border-b border-gray-50">
-                  <td className="py-2.5 pr-4 font-semibold">{row.label}</td>
-                  <td className="py-2.5 pr-4 font-bold text-[#120E0A]">
-                    {formatPrice(row.riceFlavored)}
-                  </td>
-                  <td className="py-2.5 font-bold text-[#120E0A]">
-                    {formatPrice(row.chickFriesFlavored)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div className="rounded-3xl border border-amber-200/70 bg-amber-50/50 p-5 shadow-sm sm:p-6">
-        <p className="mb-1 font-display text-[10px] font-extrabold uppercase tracking-wider text-[#C79A5D]">
-          Classic
-        </p>
-        <h3 className="mb-3 font-display text-xl font-black text-[#120E0A] sm:text-2xl">
-          No flavor — package prices on each card below
-        </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[360px] text-left text-xs sm:text-sm">
-            <thead>
-              <tr className="border-b border-amber-200/50 text-[10px] font-extrabold uppercase tracking-wider text-[#C79A5D]">
-                <th className="py-2 pr-4">Portion</th>
-                <th className="py-2 pr-4">Rice Sajji</th>
-                <th className="py-2">Chick & Fries</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SAJJI_PRICE_ROWS.map((row) => (
-                <tr key={`classic-${row.label}`} className="border-b border-amber-100/50">
-                  <td className="py-2.5 pr-4 font-semibold">{row.label}</td>
-                  <td className="py-2.5 pr-4 font-bold text-[#120E0A]">
-                    {formatPrice(row.riceClassic)}
-                  </td>
-                  <td className="py-2.5 font-bold text-[#120E0A]">
-                    {formatPrice(row.chickFriesClassic)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function SajjiSection() {
-  return (
-    <section
-      id="menu"
-      className="bg-gradient-to-b from-amber-50/80 to-[#FFFBF5] py-14 sm:py-16"
-    >
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <SectionHeader
-          icon="🍗"
-          eyebrow="Slow-Roasted Rotisserie"
-          title="Chicken Sajji"
-          subtitle="Classic rice sajji or chick & fries — choose your flavor when ordering."
-        />
-        <FlavorPriceStrip />
-        <div className="mb-10">
-          <h3 className="mb-4 font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
-            Rice Sajji
-          </h3>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-2">
-            {RICE_SAJJI.map((item) => (
-              <MenuCard key={item.id} item={item} />
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3 className="mb-4 font-display text-2xl font-black text-[#120E0A] sm:text-3xl">
-            Chick & Fries
-          </h3>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-7 lg:grid-cols-2">
-            {CHICK_FRIES_SAJJI.map((item) => (
-              <MenuCard key={item.id} item={item} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function FriesSection() {
   return (
     <section id="fries" className="mx-auto max-w-7xl px-4 py-14 sm:py-16 md:px-6">
@@ -234,7 +117,7 @@ export function FriesSection() {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4">
           {FRIES.map((item) => (
             <MenuCard key={item.id} item={item} compact />
           ))}
@@ -246,7 +129,7 @@ export function FriesSection() {
 
 export function SidesSection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 md:px-6">
+    <section id="sides" className="mx-auto max-w-7xl px-4 py-8 md:px-6">
       <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-8 flex items-center gap-3.5">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/10 text-2xl text-[#ED1B1F] shadow-sm">
@@ -331,7 +214,7 @@ function SideRow({
 
 export function DrinksSection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 md:px-6">
+    <section id="drinks" className="mx-auto max-w-7xl px-4 py-8 md:px-6">
       <div className="rounded-3xl border border-gray-100/80 bg-white p-6 shadow-sm md:p-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
@@ -415,41 +298,45 @@ export function GallerySection() {
   );
 }
 
+export function GooglePlayButton({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Get the Sajjeez app on Google Play"
+      className={`inline-flex items-center gap-3 rounded-xl border border-white/20 bg-black px-4 py-2.5 text-white shadow-lg transition-transform hover:scale-[1.03] active:scale-95 ${className}`}
+    >
+      <svg className="h-7 w-7 shrink-0" viewBox="0 0 24 24" aria-hidden>
+        <path fill="#00D7FE" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z" />
+        <path fill="#FFCE00" d="m16.8 8.7 3.4 1.9c1.1.6 1.1 2.2 0 2.8l-3.4 1.9-3.3-3.3 3.3-3.3Z" />
+        <path fill="#FF3A44" d="M3.6 22.2 13.5 12l3.3 3.3-11.6 6.6c-.6.4-1.2.5-1.6.3Z" />
+        <path fill="#00F076" d="M3.6 1.8c.4-.2 1-.1 1.6.3l11.6 6.6-3.3 3.3L3.6 1.8Z" />
+      </svg>
+      <span className="text-left leading-tight">
+        <span className="block text-[10px] font-semibold uppercase tracking-wide text-white/80">
+          Get it on
+        </span>
+        <span className="block font-display text-lg font-bold">Google Play</span>
+      </span>
+    </a>
+  );
+}
+
 export function AppSection() {
   return (
     <section id="app" className="mx-auto max-w-7xl px-4 py-14 sm:py-16 md:px-6">
       <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#ED1B1F] via-[#c41216] to-[#7A2314] p-8 text-white shadow-xl lg:grid-cols-2 lg:p-12">
         <div>
           <h2 className="font-display text-3xl font-black sm:text-4xl">
-            Get the App
+            Get the Sajjeez App
           </h2>
           <p className="mt-3 text-white/90">
-            Faster ordering. Exclusive deals. Right at your fingertips.
+            Order your sajji from your phone in a few taps. Free on Google Play
+            for Android.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#app"
-              className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-semibold shadow-lg"
-            >
-              <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-              </svg>
-              <span className="text-xs leading-tight">
-                Download on the
-                <br />
-                <span className="text-base">App Store</span>
-              </span>
-            </a>
-            <a
-              href="#app"
-              className="inline-flex items-center gap-2 rounded-xl bg-black px-4 py-3 text-sm font-semibold shadow-lg"
-            >
-              <span className="text-xs leading-tight">
-                GET IT ON
-                <br />
-                <span className="text-base">Google Play</span>
-              </span>
-            </a>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <GooglePlayButton />
           </div>
         </div>
         <div className="relative mx-auto flex w-full max-w-md justify-center">
@@ -677,9 +564,19 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <Link href="/admin" className="hover:text-white">
-                Owner Portal Dashboard
-              </Link>
+              <a href="#menu" className="hover:text-white">
+                Menu
+              </a>
+            </li>
+            <li>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                Android App
+              </a>
             </li>
           </ul>
         </div>
@@ -695,6 +592,7 @@ export function Footer() {
           <p className="mt-2 text-sm font-bold text-[#FFDD00]">
             Open Daily {HOURS_SHORT}
           </p>
+          <GooglePlayButton className="mt-4" />
         </div>
 
         <div className="relative hidden min-h-[140px] overflow-hidden rounded-2xl lg:block">
@@ -708,10 +606,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mt-10 border-t border-white/10 px-4 py-5 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} Sajjeez. All rights reserved. •{" "}
-        <Link href="/admin" className="hover:text-white">
-          Owner Portal
-        </Link>
+        © {new Date().getFullYear()} Sajjeez. All rights reserved.
         <span className="mx-2">•</span>
         Made with love in Lahore
       </div>

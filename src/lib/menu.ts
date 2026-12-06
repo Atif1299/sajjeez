@@ -22,6 +22,8 @@ export const ADDRESS_ONE_LINE =
 
 export const FACEBOOK_URL = "https://www.facebook.com/sajjeez";
 export const INSTAGRAM_URL = "https://www.instagram.com/sajjeez";
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.smsami.sajjeez";
 
 export const DEALS_CLASSIC_NOTE =
   "All deals serve Sajjeez Classic chicken (without flavor). Quarters are served with a leg piece.";
@@ -44,6 +46,16 @@ export const FLAVORS: SajjiFlavor[] = [
 ];
 
 export const FLAVORED_OPTIONS = FLAVORS.filter((f) => f !== "Classic");
+
+/** Chip colours echo the printed menu's flavor list */
+export const FLAVOR_COLORS: Record<SajjiFlavor, string> = {
+  Classic: "#C79A5D",
+  "Peri-Peri": "#ED1B1F",
+  Chipotle: "#B3261E",
+  "Smokey BBQ": "#7A2314",
+  "Lemon & Herb": "#5E9E1F",
+  "Honey Mustard": "#D99A00",
+};
 
 export type MenuCategory =
   | "deals"
@@ -69,12 +81,15 @@ export interface MenuItem {
   flavoredPrice?: number;
   style?: SajjiStyle;
   familyDealPicker?: boolean;
+  /** What comes in a deal, shown as a bullet list */
+  includes?: string[];
 }
 
 export const DEALS: MenuItem[] = [
   {
     id: "family-deal",
     name: "Family Deal",
+    includes: ["Any Two Full Sajji (Chick & Fries / Rice Sajji)", "2 Drinks (1.5L)"],
     description:
       "Any Two Full Sajji (Choice of Chick & Fries or Rice Sajji) + 2 Drinks (1.5 L each)",
     price: 6300,
@@ -88,6 +103,7 @@ export const DEALS: MenuItem[] = [
   {
     id: "deal-01",
     name: "Deal 01",
+    includes: ["Qtr Rice Sajji", "Shaw Shake Fries", "500ml Drink"],
     description: "Qtr Rice Sajji + Shaw Shake Fries + 500ml Drink",
     price: 1350,
     image:
@@ -98,6 +114,7 @@ export const DEALS: MenuItem[] = [
   {
     id: "deal-02",
     name: "Deal 02",
+    includes: ["Qtr Chick & Fries", "Qtr Rice Sajji", "500ml Drink"],
     description: "Qtr Chick & Fries + Qtr Rice Sajji + 500ml Drink",
     price: 1750,
     image:
@@ -108,6 +125,7 @@ export const DEALS: MenuItem[] = [
   {
     id: "deal-03",
     name: "Deal 03",
+    includes: ["Half Chick & Fries", "Shaw Shake Fries", "2 Drinks 500ml"],
     description: "Half Chick & Fries + Shaw Shake Fries + 2 Drinks (500ml)",
     price: 2290,
     image:
@@ -118,6 +136,7 @@ export const DEALS: MenuItem[] = [
   {
     id: "deal-04",
     name: "Deal 04",
+    includes: ["Half Rice Sajji", "Half Chick & Fries", "Loaded Fries", "1.5L Drink"],
     description:
       "Half Rice Sajji + Half Chick & Fries + Loaded Fries + 1.5L Drink",
     price: 3750,
@@ -130,6 +149,7 @@ export const DEALS: MenuItem[] = [
   {
     id: "deal-05",
     name: "Deal 05",
+    includes: ["Full Chick & Fries", "Half Rice Sajji", "1.5L Drink"],
     description: "Full Chick & Fries + Half Rice Sajji + 1.5L Drink",
     price: 4750,
     image:
@@ -204,6 +224,7 @@ export const RICE_SAJJI: MenuItem[] = [
     image:
       "/assets/premium_menu_photography_of_one_quarter_portion_of_authentic_lahore_chicken_2.png",
     category: "sajji",
+    style: "rice",
     serves: "Serves 1",
     customizable: true,
   },

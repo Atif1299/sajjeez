@@ -27,10 +27,17 @@ export function CartDrawer() {
 
   if (!cartOpen) return null;
 
-  const handleCheckout = (viaWhatsApp: boolean) => {
+  // Orders reach the restaurant only through WhatsApp: there is no order
+  // server, so a "place order" that only saved to this browser would be lost.
+  const handleCheckout = () => {
     if (!items.length) return;
     if (!customer.name.trim()) {
       alert("Please enter your name.");
+      return;
+    }
+    const phoneDigits = (customer.phone ?? "").replace(/\D/g, "");
+    if (phoneDigits.length < 10) {
+      alert("Please enter your phone number so we can confirm your order.");
       return;
     }
     if (orderType === "delivery" && !customer.address.trim()) {
@@ -50,14 +57,10 @@ export function CartDrawer() {
     clearCart();
     setPlacing(false);
     setCartOpen(false);
-    if (viaWhatsApp) {
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappOrderMessage(order)}`,
-        "_blank"
-      );
-    } else {
-      alert(`Order ${order.orderId} placed! View it in the Owner Portal.`);
-    }
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappOrderMessage(order)}`,
+      "_blank"
+    );
   };
 
   return (
@@ -178,6 +181,17 @@ export function CartDrawer() {
                 }
                 className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-[var(--brand-red)]"
               />
+              <input
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="Phone number (e.g. 0300 1234567)"
+                value={customer.phone ?? ""}
+                onChange={(e) =>
+                  setCustomer({ ...customer, phone: e.target.value })
+                }
+                className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-[var(--brand-red)]"
+              />
               {orderType === "delivery" && (
                 <textarea
                   placeholder="Delivery address"
@@ -213,19 +227,15 @@ export function CartDrawer() {
             <button
               type="button"
               disabled={placing}
-              onClick={() => handleCheckout(true)}
-              className="mb-2 w-full rounded-full bg-green-600 py-3.5 text-sm font-bold text-white hover:bg-green-700 disabled:opacity-60"
+              onClick={handleCheckout}
+              className="w-full rounded-full bg-green-600 py-3.5 text-sm font-bold text-white hover:bg-green-700 disabled:opacity-60"
             >
-              Place Order via WhatsApp
+              Send Order on WhatsApp
             </button>
-            <button
-              type="button"
-              disabled={placing}
-              onClick={() => handleCheckout(false)}
-              className="w-full rounded-full bg-[var(--brand-red)] py-3.5 text-sm font-bold text-white hover:bg-[var(--deep-red-hover)] disabled:opacity-60"
-            >
-              Place Order
-            </button>
+            <p className="mt-2 text-center text-[11px] leading-snug text-[var(--charcoal)]/60">
+              WhatsApp opens with your order filled in. Tap <b>Send</b> to
+              confirm. We&apos;ll reply or call to confirm the time.
+            </p>
           </div>
         )}
       </aside>

@@ -126,6 +126,11 @@ export default function AdminPage() {
         </div>
       </header>
 
+      <div className="border-b border-amber-300 bg-amber-100 px-4 py-3 text-center text-sm font-semibold text-amber-900">
+        Demo only: these are sample orders stored in this browser. Real website
+        orders arrive on WhatsApp at 0315-384-6388.
+      </div>
+
       <main className="mx-auto max-w-6xl px-4 py-8">
         <div className="mb-6 flex flex-wrap gap-2">
           {FILTERS.map((f) => (
