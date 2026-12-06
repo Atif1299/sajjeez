@@ -220,10 +220,8 @@ export function MenuCard({
 
   const displayPrice =
     item.classicPrice != null ? item.classicPrice : item.price;
-  const priceLabel =
-    item.classicPrice != null && item.flavoredPrice != null
-      ? `From ${formatPrice(item.classicPrice)}`
-      : formatPrice(item.price);
+  const hasDualPricing =
+    item.classicPrice != null && item.flavoredPrice != null;
 
   const handleAdd = () => {
     if (item.customizable) {
@@ -344,9 +342,20 @@ export function MenuCard({
             <span className="text-[10px] font-extrabold uppercase text-gray-400">
               {item.category === "deals" ? "Deal Price" : "Price"}
             </span>
-            <div className="font-display text-2xl font-black text-[#120E0A]">
-              {priceLabel}
-            </div>
+            {hasDualPricing ? (
+              <div className="mt-0.5 space-y-0.5">
+                <div className="font-display text-lg font-black leading-tight text-[#120E0A]">
+                  Classic {formatPrice(item.classicPrice!)}
+                </div>
+                <div className="font-display text-sm font-bold text-[#ED1B1F]">
+                  Flavored {formatPrice(item.flavoredPrice!)}
+                </div>
+              </div>
+            ) : (
+              <div className="font-display text-2xl font-black text-[#120E0A]">
+                {formatPrice(item.price)}
+              </div>
+            )}
           </div>
           <button
             type="button"
