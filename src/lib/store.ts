@@ -48,21 +48,21 @@ export const SEED_ORDERS: Order[] = [
     customer: {
       name: "Usman Chaudhry",
       address: "House 42-B, Street 7, Garhi Shahu, Lahore",
-      notes: "Extra green chutney",
+      notes: "Extra tomato chutney",
       phone: "03001234567",
     },
     items: [
       {
         cartId: "s1",
-        itemId: "full-fries",
-        name: "Full Fries Chicken Sajji",
-        price: 2750,
+        itemId: "full-chick-fries",
+        name: "Full Chick & Fries (Peri-Peri)",
+        price: 3520,
         qty: 1,
-        flavor: "Medium",
+        flavor: "Peri-Peri",
         image: "",
       },
     ],
-    total: 2750,
+    total: 3520,
     status: "Out for Delivery",
   },
   {
@@ -79,14 +79,14 @@ export const SEED_ORDERS: Order[] = [
       {
         cartId: "s2",
         itemId: "deal-01",
-        name: "Solo Sajji Deal (Deal 01)",
-        price: 2250,
+        name: "Deal 01",
+        price: 1350,
         qty: 1,
-        flavor: "Mild",
+        flavor: "Classic",
         image: "",
       },
     ],
-    total: 2250,
+    total: 1350,
     status: "Preparing",
   },
   {
@@ -104,13 +104,13 @@ export const SEED_ORDERS: Order[] = [
         cartId: "s3",
         itemId: "half-rice",
         name: "Half Rice Chicken Sajji",
-        price: 1250,
+        price: 1500,
         qty: 2,
-        flavor: "Spicy",
+        flavor: "Classic",
         image: "",
       },
     ],
-    total: 2500,
+    total: 3000,
     status: "Completed",
   },
 ];
@@ -206,8 +206,7 @@ export function whatsappOrderMessage(order: Order) {
     "Items:",
     ...order.items.map(
       (i) =>
-        `- ${i.qty}x ${i.name}${i.flavor && i.flavor !== "Classic" ? ` (${i.flavor})` : ""} — Rs. ${
-          i.price * i.qty
+        `- ${i.qty}x ${i.name}${i.flavor && i.flavor !== "Classic" ? ` (${i.flavor})` : ""} — Rs. ${i.price * i.qty
         }`
     ),
     `Total: Rs. ${order.total.toLocaleString("en-PK")}`,
