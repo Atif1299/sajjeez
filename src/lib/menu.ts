@@ -275,12 +275,30 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
 
 export const SAJJI: MenuItem[] = [...RICE_SAJJI, ...CHICK_FRIES_SAJJI];
 
-export const FLAVOR_PRICE_TABLE = [
-  { label: "Full Rice Sajji", rice: 3300, chickFries: 3520 },
-  { label: "Half Rice Sajji", rice: 1700, chickFries: 1850 },
-  { label: "Quarter (Leg)", rice: 900, chickFries: 990 },
-  { label: "Quarter (Chest)", rice: 950, chickFries: 1040 },
-];
+const PORTION_LABELS = ["Full", "Half", "Quarter (Leg)", "Quarter (Chest)"];
+
+/** Single source of truth — derived from sajji arrays so table and cards never drift */
+export function buildSajjiPriceRows() {
+  return RICE_SAJJI.map((rice, i) => {
+    const cf = CHICK_FRIES_SAJJI[i];
+    return {
+      label: PORTION_LABELS[i],
+      riceClassic: rice.classicPrice ?? rice.price,
+      riceFlavored: rice.flavoredPrice ?? rice.price,
+      chickFriesClassic: cf.classicPrice ?? cf.price,
+      chickFriesFlavored: cf.flavoredPrice ?? cf.price,
+    };
+  });
+}
+
+export const SAJJI_PRICE_ROWS = buildSajjiPriceRows();
+
+/** @deprecated use SAJJI_PRICE_ROWS — kept for any imports */
+export const FLAVOR_PRICE_TABLE = SAJJI_PRICE_ROWS.map((row) => ({
+  label: row.label,
+  rice: row.riceFlavored,
+  chickFries: row.chickFriesFlavored,
+}));
 
 export const FRIES: MenuItem[] = [
   {
