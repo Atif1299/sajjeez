@@ -170,6 +170,7 @@ export const RICE_SAJJI: MenuItem[] = [
   {
     id: "full-rice",
     name: "Full Rice Chicken Sajji",
+    includes: ["Full sajji with rice", "3 Raita", "Special 3 tomato chutnies dips"],
     description:
       "Full sajji with rice, 3 Raita, Special 3 tomato chutnies dips.",
     price: 2900,
@@ -186,6 +187,7 @@ export const RICE_SAJJI: MenuItem[] = [
   {
     id: "half-rice",
     name: "Half Rice Chicken Sajji",
+    includes: ["Half sajji with rice", "2 Raita", "Special 1 tomato chutney dip"],
     description:
       "Half sajji with rice, 2 Raita, Special 1 tomato chutney dip.",
     price: 1500,
@@ -201,6 +203,7 @@ export const RICE_SAJJI: MenuItem[] = [
   {
     id: "quarter-rice-leg",
     name: "Quarter Rice Chicken Sajji (Leg)",
+    includes: ["Quarter leg piece sajji with rice", "Raita", "Tomato chutney"],
     description: "Quarter leg piece sajji with rice, raita and tomato chutney.",
     price: 800,
     classicPrice: 800,
@@ -216,6 +219,7 @@ export const RICE_SAJJI: MenuItem[] = [
   {
     id: "quarter-rice-chest",
     name: "Quarter Rice Chicken Sajji (Chest)",
+    includes: ["Quarter chest piece sajji with rice", "Raita", "Tomato chutney"],
     description:
       "Quarter chest piece sajji with rice, raita and tomato chutney.",
     price: 850,
@@ -234,6 +238,14 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
   {
     id: "full-chick-fries",
     name: "Full Chick & Fries",
+    includes: [
+      "Full Sajjeez rotisserie chicken",
+      "Lots of fries",
+      "4 garlic dips",
+      "2 hot sauce dips",
+      "2 special tomato chutnies dips",
+      "6 special large thin breads (tortilla)",
+    ],
     description:
       "Full Sajjeez rotisserie chicken, Lots of fries, 4 garlic dips, 2 hot sauce dips, 2 special tomato chutnies dips, 6 special large thin breads (tortilla).",
     price: 3190,
@@ -250,6 +262,13 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
   {
     id: "half-chick-fries",
     name: "Half Chick & Fries",
+    includes: [
+      "2 garlic dips",
+      "Fries",
+      "1 hot sauce dip",
+      "1 special tomato chutney dip",
+      "3 special large thin breads",
+    ],
     description:
       "2 garlic dips, Fries, 1 hot sauce dip, 1 special tomato chutney dip, 3 special large thin breads.",
     price: 1690,
@@ -265,6 +284,7 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
   {
     id: "quarter-chick-fries-leg",
     name: "Quarter Chick & Fries (Leg)",
+    includes: ["Quarter leg piece with fries", "Garlic dip", "Hot sauce", "Saj bread"],
     description:
       "Quarter leg piece with fries, garlic dip, hot sauce and saj bread.",
     price: 900,
@@ -280,6 +300,7 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
   {
     id: "quarter-chick-fries-chest",
     name: "Quarter Chick & Fries (Chest)",
+    includes: ["Quarter chest piece with fries", "Garlic dip", "Hot sauce", "Saj bread"],
     description:
       "Quarter chest piece with fries, garlic dip, hot sauce and saj bread.",
     price: 950,

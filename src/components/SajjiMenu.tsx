@@ -211,9 +211,23 @@ function SajjiPortionCard({
           </div>
         )}
 
-        <p className="mt-3 flex-1 text-xs font-medium leading-relaxed text-[#2A1D0D]/75">
-          {item.description}
-        </p>
+        {item.includes ? (
+          <ul className="mt-3 flex-1 space-y-1">
+            {item.includes.map((line) => (
+              <li
+                key={line}
+                className="flex items-start gap-2 text-[13px] font-semibold leading-snug text-[#2A1D0D]/85"
+              >
+                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#7A2314]" />
+                {line}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 flex-1 text-xs font-medium leading-relaxed text-[#2A1D0D]/75">
+            {item.description}
+          </p>
+        )}
 
         <div className="mt-4 flex items-end justify-between gap-3 border-t border-gray-100 pt-4">
           <div>
