@@ -21,8 +21,8 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <DealsSection />
         <SajjiSection />
+        <DealsSection />
         <FriesSection />
         <SidesSection />
         <DrinksSection />
