@@ -209,7 +209,7 @@ export const RICE_SAJJI: MenuItem[] = [
     classicPrice: 800,
     flavoredPrice: 900,
     image:
-      "/assets/premium_menu_photography_of_one_quarter_portion_of_authentic_lahore_chicken_1.png",
+      "/assets/premium_menu_photography_of_one_quarter_portion_of_authentic_lahore_chicken_2.png",
     category: "sajji",
     style: "rice",
     badge: "QUICK BITE",
@@ -291,7 +291,7 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
     classicPrice: 900,
     flavoredPrice: 990,
     image:
-      "/assets/premium_menu_photography_of_one_quarter_portion_of_authentic_lahore_chicken_2.png",
+      "/assets/premium_menu_photography_of_one_quarter_portion_of_authentic_lahore_chicken_1.png",
     category: "sajji",
     style: "chick-fries",
     serves: "Serves 1",
