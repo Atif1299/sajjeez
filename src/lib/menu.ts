@@ -203,8 +203,8 @@ export const RICE_SAJJI: MenuItem[] = [
   {
     id: "quarter-rice-leg",
     name: "Quarter Rice Chicken Sajji (Leg)",
-    includes: ["Quarter leg piece sajji with rice", "Raita", "Tomato chutney"],
-    description: "Quarter leg piece sajji with rice, raita and tomato chutney.",
+    includes: ["Quarter leg piece sajji with rice", "1 Raita", "1 Tomato chutney dip"],
+    description: "Quarter leg piece sajji with rice, 1 raita and 1 tomato chutney dip.",
     price: 800,
     classicPrice: 800,
     flavoredPrice: 900,
@@ -219,9 +219,9 @@ export const RICE_SAJJI: MenuItem[] = [
   {
     id: "quarter-rice-chest",
     name: "Quarter Rice Chicken Sajji (Chest)",
-    includes: ["Quarter chest piece sajji with rice", "Raita", "Tomato chutney"],
+    includes: ["Quarter chest piece sajji with rice", "1 Raita", "1 Tomato chutney dip"],
     description:
-      "Quarter chest piece sajji with rice, raita and tomato chutney.",
+      "Quarter chest piece sajji with rice, 1 raita and 1 tomato chutney dip.",
     price: 850,
     classicPrice: 850,
     flavoredPrice: 950,
@@ -284,9 +284,9 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
   {
     id: "quarter-chick-fries-leg",
     name: "Quarter Chick & Fries (Leg)",
-    includes: ["Quarter leg piece with fries", "Garlic dip", "Hot sauce", "Saj bread"],
+    includes: ["Quarter leg piece with fries", "1 Raita", "1 Tomato chutney dip"],
     description:
-      "Quarter leg piece with fries, garlic dip, hot sauce and saj bread.",
+      "Quarter leg piece with fries, 1 raita and 1 tomato chutney dip.",
     price: 900,
     classicPrice: 900,
     flavoredPrice: 990,
@@ -300,9 +300,9 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
   {
     id: "quarter-chick-fries-chest",
     name: "Quarter Chick & Fries (Chest)",
-    includes: ["Quarter chest piece with fries", "Garlic dip", "Hot sauce", "Saj bread"],
+    includes: ["Quarter chest piece with fries", "1 Raita", "1 Tomato chutney dip"],
     description:
-      "Quarter chest piece with fries, garlic dip, hot sauce and saj bread.",
+      "Quarter chest piece with fries, 1 raita and 1 tomato chutney dip.",
     price: 950,
     classicPrice: 950,
     flavoredPrice: 1040,
@@ -495,7 +495,16 @@ export const DRINKS: MenuItem[] = [
     id: "drink-500",
     name: "Cold Drink (500ml)",
     description: "500ml single-serve chilled cold drink.",
-    price: 110,
+    price: 140,
+    image:
+      "/assets/clean_commercial_product_photograph_of_two_unbranded_dark_cola_bottles_in.png",
+    category: "drinks",
+  },
+  {
+    id: "drink-500-diet",
+    name: "Cold Drink Diet (500ml)",
+    description: "500ml chilled diet soft drink.",
+    price: 180,
     image:
       "/assets/clean_commercial_product_photograph_of_two_unbranded_dark_cola_bottles_in.png",
     category: "drinks",
@@ -504,7 +513,16 @@ export const DRINKS: MenuItem[] = [
     id: "drink-1_5",
     name: "Cold Drink (1.5L)",
     description: "Large 1.5L chilled bottle of soft drink.",
-    price: 220,
+    price: 240,
+    image:
+      "/assets/clean_commercial_product_photograph_of_two_unbranded_dark_cola_bottles_in.png",
+    category: "drinks",
+  },
+  {
+    id: "drink-2l",
+    name: "Cold Drink (2L)",
+    description: "Family-size 2L chilled bottle of soft drink.",
+    price: 290,
     image:
       "/assets/clean_commercial_product_photograph_of_two_unbranded_dark_cola_bottles_in.png",
     category: "drinks",
@@ -513,7 +531,7 @@ export const DRINKS: MenuItem[] = [
     id: "water-500",
     name: "Mineral Water (500ml)",
     description: "500ml pure mineral water bottle.",
-    price: 70,
+    price: 90,
     image:
       "/assets/clean_commercial_product_photograph_of_two_unbranded_dark_cola_bottles_in.png",
     category: "drinks",
@@ -522,7 +540,7 @@ export const DRINKS: MenuItem[] = [
     id: "water-1_5",
     name: "Mineral Water (1.5L)",
     description: "Pure chilled mineral water 1.5L.",
-    price: 120,
+    price: 150,
     image:
       "/assets/clean_commercial_product_photograph_of_two_unbranded_dark_cola_bottles_in.png",
     category: "drinks",

@@ -250,7 +250,7 @@ export function DrinksSection() {
           <h4 className="mb-4 font-display text-lg font-black text-[#120E0A]">
             Cold Drinks & Water
           </h4>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-5 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 md:gap-5">
             {DRINKS.map((item) => (
               <MenuCard key={item.id} item={item} compact />
             ))}
