@@ -177,7 +177,7 @@ export const RICE_SAJJI: MenuItem[] = [
     classicPrice: 2900,
     flavoredPrice: 3300,
     image:
-      "/assets/full_rice_sajji_whole_chicken_on_rice.jpg",
+      "/assets/full_rice_sajji_platter_with_dips.jpg",
     category: "sajji",
     style: "rice",
     badge: "BESTSELLER",
