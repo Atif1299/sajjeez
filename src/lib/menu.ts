@@ -252,7 +252,7 @@ export const CHICK_FRIES_SAJJI: MenuItem[] = [
     classicPrice: 3190,
     flavoredPrice: 3520,
     image:
-      "/assets/editorial_restaurant_photograph_of_a_full_lahore_style_chicken_sajji_platter_on.png",
+      "/assets/high_end_restaurant_menu_photography_of_one_complete_lahore_style_whole.png",
     category: "sajji",
     style: "chick-fries",
     badge: "CHEF SPECIAL",
